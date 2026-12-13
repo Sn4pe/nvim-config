@@ -25,6 +25,7 @@ vim.pack.add({
   gh("nvim-lualine/lualine.nvim"),
   gh("nvim-mini/mini.icons"),
   gh("folke/which-key.nvim"),
+  gh("MeanderingProgrammer/render-markdown.nvim"),
   { src = gh("catppuccin/nvim"), name = "catppuccin" },
   gh("obsidian-nvim/obsidian.nvim"),
 }, { confirm = false })

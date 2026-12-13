@@ -245,6 +245,10 @@ vim.keymap.set("n", "<leader>gd", "<cmd>CodeDiff<cr>", { desc = "Diff view (Code
 vim.keymap.set("n", "<leader>gh", "<cmd>CodeDiff history %<cr>", { desc = "File history" })
 vim.keymap.set("n", "<leader>gH", "<cmd>CodeDiff history<cr>", { desc = "Repo history" })
 
+local render_markdown = require("render-markdown")
+render_markdown.setup({})
+vim.keymap.set("n", "<leader>um", render_markdown.toggle, { desc = "Render markdown" })
+
 -- Grupos de <leader>: los nombres de cada tecla salen del desc de su mapeo
 require("which-key").setup({
   spec = {
