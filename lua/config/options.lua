@@ -52,10 +52,11 @@ if not ui2_ok then
 end
 local ui2_enabled, ui2_err = true, nil
 if ui2_ok then
+  vim.opt.messagesopt:append("timeout:5000")
   ui2_enabled, ui2_err = pcall(ui2.enable, {
     msg = {
-      target = "msg",
       targets = {
+        default = "msg",
         emsg = "pager",
         echoerr = "pager",
         lua_error = "pager",
@@ -64,7 +65,7 @@ if ui2_ok then
         shell_err = "pager",
         verbose = "pager",
       },
-      msg = { height = 0.3, timeout = 5000 },
+      msg = { height = 0.3 },
       pager = { height = 0.5 },
     },
   })
