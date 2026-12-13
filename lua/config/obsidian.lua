@@ -47,10 +47,10 @@ require("obsidian").setup({
   },
 })
 
-vim.keymap.set({ "n" }, "<leader>ow", "<cmd>Obsidian workspace<CR>")
-vim.keymap.set({ "n" }, "<leader>of", "<cmd>Obsidian quick_switch<CR>")
-vim.keymap.set({ "n" }, "<leader>og", "<cmd>Obsidian search<CR>")
-vim.keymap.set({ "n" }, "<leader>od", "<cmd>Obsidian today<CR>")
+vim.keymap.set({ "n" }, "<leader>ow", "<cmd>Obsidian workspace<CR>", { desc = "Switch workspace" })
+vim.keymap.set({ "n" }, "<leader>of", "<cmd>Obsidian quick_switch<CR>", { desc = "Find note" })
+vim.keymap.set({ "n" }, "<leader>og", "<cmd>Obsidian search<CR>", { desc = "Grep notes" })
+vim.keymap.set({ "n" }, "<leader>od", "<cmd>Obsidian today<CR>", { desc = "Today's note" })
 
 vim.api.nvim_create_autocmd("User", {
   pattern = "ObsidianNoteEnter",

@@ -35,23 +35,43 @@ vim.keymap.set({ "n", "v" }, "<C-l>", "<C-w>l")
 
 -- LSP
 vim.keymap.set({ "n" }, "gd", vim.lsp.buf.definition, { desc = "Go to definition under cursor" })
-vim.keymap.set({ "n" }, "<leader>dp", getDiagnosticJumpFunction(-1), { desc = "Go to previous diagnostic" })
-vim.keymap.set({ "n" }, "<leader>dn", getDiagnosticJumpFunction(1), { desc = "Go to next diagnostic" })
+-- j/k y no ]d/[d: con teclado español los corchetes van con AltGr
+vim.keymap.set({ "n" }, "<leader>cj", getDiagnosticJumpFunction(1), { desc = "Next diagnostic (warn+)" })
+vim.keymap.set({ "n" }, "<leader>ck", getDiagnosticJumpFunction(-1), { desc = "Previous diagnostic (warn+)" })
+vim.keymap.set({ "n" }, "<leader>cd", vim.diagnostic.open_float, { desc = "Line diagnostics" })
 
--- Tools
-vim.keymap.set({ "n" }, "<leader>lg", require("config.lazygit").open, { desc = "Open lazygit in a floating window" })
+-- Launch
+vim.keymap.set({ "n" }, "<leader>lg", require("config.lazygit").open, { desc = "Lazygit" })
 
 -- Contexto para el agente
--- En <leader>c y no <leader>y: <leader>y{motion} es copiar al portapapeles
-vim.keymap.set("n", "<leader>cf", function()
+-- En <leader>a y no <leader>y: <leader>y{motion} es copiar al portapapeles
+vim.keymap.set("n", "<leader>af", function()
   utils.yank_path_with_line(":.")
 end, { desc = "Copy relative path#Lline" })
-vim.keymap.set("n", "<leader>cp", function()
+vim.keymap.set("n", "<leader>ap", function()
   utils.yank_path_with_line(":p")
 end, { desc = "Copy absolute path#Lline" })
-vim.keymap.set("x", "<leader>cc", "<Esc><Cmd>lua require('config.utils').copy_as_codeblock()<CR>", {
+vim.keymap.set("x", "<leader>ac", "<Esc><Cmd>lua require('config.utils').copy_as_codeblock()<CR>", {
   desc = "Copy selection as a Markdown code block",
 })
+
+-- Toggles
+vim.keymap.set("n", "<leader>uw", function()
+  vim.wo.wrap = not vim.wo.wrap
+end, { desc = "Wrap" })
+vim.keymap.set("n", "<leader>us", function()
+  vim.wo.spell = not vim.wo.spell
+end, { desc = "Spell" })
+vim.keymap.set("n", "<leader>ul", function()
+  vim.diagnostic.config({ virtual_lines = not vim.diagnostic.config().virtual_lines })
+end, { desc = "Diagnostic virtual lines" })
+vim.keymap.set("n", "<leader>uh", function()
+  vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())
+end, { desc = "Inlay hints" })
+vim.keymap.set("n", "<leader>uu", function()
+  vim.cmd.packadd("nvim.undotree")
+  vim.cmd.Undotree()
+end, { desc = "Undotree" })
 
 -- Clipboard
 vim.keymap.set({ "n", "v" }, "<leader>y", '"+y', { desc = "Copy to system's clipboard" })

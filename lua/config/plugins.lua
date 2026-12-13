@@ -55,7 +55,7 @@ local fzf_lua = require("fzf-lua")
 fzf_lua.setup()
 fzf_lua.register_ui_select()
 
-vim.keymap.set({ "n" }, "<leader>bb", fzf_lua.buffers)
+vim.keymap.set({ "n" }, "<leader>bb", fzf_lua.buffers, { desc = "Buffers" })
 vim.keymap.set({ "n" }, "<leader>ca", function()
   fzf_lua.lsp_code_actions({
     filter = function(code_action, _)
@@ -63,33 +63,38 @@ vim.keymap.set({ "n" }, "<leader>ca", function()
     end,
     previewer = "none",
   })
-end)
-vim.keymap.set({ "n" }, "<leader>dg", function()
+end, { desc = "Code actions" })
+vim.keymap.set({ "n" }, "<leader>cD", function()
   fzf_lua.diagnostics_document({
     multiline = 1,
     previewer = "none",
   })
-end)
-vim.keymap.set({ "n" }, "<leader>ff", fzf_lua.files)
-vim.keymap.set({ "n" }, "<leader>fg", fzf_lua.live_grep)
+end, { desc = "Document diagnostics" })
+vim.keymap.set({ "n" }, "<leader>ff", fzf_lua.files, { desc = "Find files" })
+vim.keymap.set({ "n" }, "<leader>fg", fzf_lua.live_grep, { desc = "Live grep" })
+vim.keymap.set({ "n" }, "<leader>fw", fzf_lua.grep_cword, { desc = "Grep word under cursor" })
+vim.keymap.set({ "n" }, "<leader>fo", fzf_lua.oldfiles, { desc = "Recent files" })
+vim.keymap.set({ "n" }, "<leader>fh", fzf_lua.helptags, { desc = "Help tags" })
+vim.keymap.set({ "n" }, "<leader>fk", fzf_lua.keymaps, { desc = "Keymaps" })
+vim.keymap.set({ "n" }, "<leader>f.", fzf_lua.resume, { desc = "Resume last search" })
 
 -- Oil
 require("oil").setup()
-vim.keymap.set({ "n" }, "<leader>fe", "<cmd>Oil --float<CR>")
+vim.keymap.set({ "n" }, "<leader>e", "<cmd>Oil --float<CR>", { desc = "Explorer (oil)" })
 
 -- grug-far
 local grug_far = require("grug-far")
 grug_far.setup({})
 vim.keymap.set({ "n" }, "<leader>fr", function()
   grug_far.open({ transient = true })
-end)
+end, { desc = "Search & replace" })
 
 -- inc-rename
 require("inc_rename").setup({})
-vim.keymap.set({ "n" }, "<leader>rn", function()
+vim.keymap.set({ "n" }, "<leader>cr", function()
   return ":IncRename " .. vim.fn.expand("<cword>")
-end, { desc = "Incremental rename", expr = true })
-vim.keymap.set({ "n" }, "<leader>rr", ":IncRename ", { desc = "Incremental rename (clearing existing word)" })
+end, { desc = "Rename", expr = true })
+vim.keymap.set({ "n" }, "<leader>cR", ":IncRename ", { desc = "Rename (empty)" })
 
 -- Snippets and completion
 require("luasnip.loaders.from_vscode").lazy_load()
@@ -145,6 +150,9 @@ require("conform").setup({
   -- 2 s y no 500 ms: en el Mac el primer prettier/stylua tras abrir (con los LSP arrancando) pasa de 500 ms
   format_on_save = { timeout_ms = 2000, lsp_format = "fallback" },
 })
+vim.keymap.set({ "n", "x" }, "<leader>cf", function()
+  require("conform").format({ lsp_format = "fallback" })
+end, { desc = "Format code" })
 
 -- Autopairs
 local autopairs = require("nvim-autopairs")
@@ -197,26 +205,58 @@ end
 -- Revisar lo que cambia el agente (de craftzdog/dotfiles)
 local gitsigns = require("gitsigns")
 gitsigns.setup()
-vim.keymap.set("n", "<leader>gb", gitsigns.blame_line, { desc = "Blame current line" })
-vim.keymap.set("n", "<leader>gB", gitsigns.blame, { desc = "Blame buffer" })
-vim.keymap.set("n", "<leader>gh", gitsigns.stage_hunk, { desc = "Toggle stage hunk" })
-vim.keymap.set("n", "<leader>gs", function()
+vim.keymap.set("n", "<leader>hj", function()
+  gitsigns.nav_hunk("next")
+end, { desc = "Next hunk" })
+vim.keymap.set("n", "<leader>hk", function()
+  gitsigns.nav_hunk("prev")
+end, { desc = "Previous hunk" })
+vim.keymap.set("n", "<leader>hs", gitsigns.stage_hunk, { desc = "Stage / unstage hunk" })
+vim.keymap.set("x", "<leader>hs", function()
+  gitsigns.stage_hunk({ vim.fn.line("v"), vim.fn.line(".") })
+end, { desc = "Stage selected lines" })
+vim.keymap.set("n", "<leader>hr", gitsigns.reset_hunk, { desc = "Reset hunk" })
+vim.keymap.set("x", "<leader>hr", function()
+  gitsigns.reset_hunk({ vim.fn.line("v"), vim.fn.line(".") })
+end, { desc = "Reset selected lines" })
+vim.keymap.set("n", "<leader>hS", function()
   if #(gitsigns.get_hunks() or {}) > 0 then
     gitsigns.stage_buffer()
   else
     gitsigns.reset_buffer_index()
   end
-end, { desc = "Toggle stage buffer" })
+end, { desc = "Stage / unstage buffer" })
+vim.keymap.set("n", "<leader>hR", gitsigns.reset_buffer, { desc = "Reset buffer" })
+vim.keymap.set("n", "<leader>hp", gitsigns.preview_hunk, { desc = "Preview hunk" })
+vim.keymap.set("n", "<leader>hi", gitsigns.preview_hunk_inline, { desc = "Preview hunk inline" })
+vim.keymap.set("n", "<leader>hb", gitsigns.blame_line, { desc = "Blame line" })
+vim.keymap.set("n", "<leader>hB", gitsigns.blame, { desc = "Blame buffer" })
 
 -- Con 'number' activo pinta los números de línea, así no choca con los signos de gitsigns
 local mini_diff = require("mini.diff")
 mini_diff.setup({ mappings = { goto_next = "]c", goto_prev = "[c" } })
-vim.keymap.set("n", "<leader>gd", mini_diff.toggle_overlay, { desc = "Toggle diff overlay" })
+vim.keymap.set("n", "<leader>hd", mini_diff.toggle_overlay, { desc = "Toggle diff overlay" })
 
 require("codediff").setup({
   explorer = { width = 50, view_mode = "tree" },
   diff = { compact = true, compact_context_lines = 8, compact_sync_folds = true },
 })
-vim.keymap.set("n", "<leader>dv", "<cmd>CodeDiff<cr>", { desc = "Toggle CodeDiff" })
-vim.keymap.set("n", "<leader>dh", "<cmd>CodeDiff history %<cr>", { desc = "File history" })
-vim.keymap.set("n", "<leader>dH", "<cmd>CodeDiff history<cr>", { desc = "Repo history" })
+vim.keymap.set("n", "<leader>gd", "<cmd>CodeDiff<cr>", { desc = "Diff view (CodeDiff)" })
+vim.keymap.set("n", "<leader>gh", "<cmd>CodeDiff history %<cr>", { desc = "File history" })
+vim.keymap.set("n", "<leader>gH", "<cmd>CodeDiff history<cr>", { desc = "Repo history" })
+
+-- Grupos de <leader>: los nombres de cada tecla salen del desc de su mapeo
+require("which-key").setup({
+  spec = {
+    { "<leader>a", group = "Agent context", icon = "󰚩" },
+    { "<leader>b", group = "Buffers" },
+    { "<leader>c", group = "Code" },
+    { "<leader>f", group = "Find" },
+    { "<leader>g", group = "Git" },
+    { "<leader>h", group = "Git hunks" },
+    { "<leader>l", group = "Launch" },
+    { "<leader>o", group = "Obsidian" },
+    { "<leader>u", group = "Toggles" },
+    { "<leader>w", proxy = "<c-w>", group = "Windows" },
+  },
+})

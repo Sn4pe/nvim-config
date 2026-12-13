@@ -24,6 +24,7 @@ vim.pack.add({
   { src = gh("esmuellert/codediff.nvim"), version = vim.version.range("4") },
   gh("nvim-lualine/lualine.nvim"),
   gh("nvim-mini/mini.icons"),
+  gh("folke/which-key.nvim"),
   { src = gh("catppuccin/nvim"), name = "catppuccin" },
   gh("obsidian-nvim/obsidian.nvim"),
 }, { confirm = false })
