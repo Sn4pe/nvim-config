@@ -30,7 +30,7 @@ vim.pack.add({
 
 -- Lo que en Nix era nvim-treesitter.withPlugins; compila con tree-sitter-cli la primera vez
 require("nvim-treesitter").install({
-  "bash", "comment", "css", "csv", "diff", "dockerfile", "git_rebase", "gitattributes",
+  "bash", "comment", "css", "csv", "dockerfile", "git_rebase", "gitattributes",
   "gitcommit", "gitignore", "graphql", "html", "javascript", "jsdoc", "json", "lua", "luadoc",
   "markdown", "markdown_inline", "nix", "python", "query", "regex", "requirements", "rust",
   "sql", "svelte", "toml", "tsx", "typescript", "vue", "yaml",

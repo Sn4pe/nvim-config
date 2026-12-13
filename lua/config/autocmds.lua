@@ -42,18 +42,9 @@ vim.api.nvim_create_autocmd({ "TermClose" }, {
   desc = "Press ENTER when closing a terminal to skip the 'Process exited' text",
 })
 
--- Recarga lo que cambie el agente por fuera, si el buffer no tiene cambios sin guardar
-vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "CursorHold" }, {
+vim.api.nvim_create_autocmd({ "TextYankPost", "TextPutPost" }, {
   callback = function()
-    if vim.fn.getcmdwintype() == "" then
-      vim.cmd.checktime()
-    end
-  end,
-})
-
-vim.api.nvim_create_autocmd("TextYankPost", {
-  callback = function()
-    vim.hl.on_yank()
+    vim.hl.hl_op()
   end,
 })
 
